@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etika 3 — Ponavljanje gradiva (1. polugodište)</title>
+  <style>
+    /* ==========================================================================
+       DIZAJN SUSTAV I VARIJABLE (Inspirirano prezentacijom Etika 3)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f6f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #edf2f0;
+      --primary-dark: #182c2d;
+      --primary-teal: #24575b;
+      --primary-teal-hover: #1b4346;
+      --accent-sage: #7ea396;
+      --accent-warm: #c96b3b;
+      --text-main: #182c2d;
+      --text-muted: #526566;
+      --border-light: #d7e1de;
+      
+      --correct-bg: #e7f6ee;
+      --correct-border: #1e824c;
+      --correct-text: #145a34;
+      
+      --wrong-bg: #fdeceb;
+      --wrong-border: #c0392b;
+      --wrong-text: #8e2419;
+
+      --shadow-sm: 0 2px 8px rgba(24, 44, 45, 0.06);
+      --shadow-md: 0 10px 30px rgba(24, 44, 45, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       ZAGLAVLJE APLIKACIJE
+       ========================================================================== */
+    header {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+      padding: 0.9rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background-color: var(--primary-teal);
+      color: #e6f2f0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Gumb za offline preuzimanje */
+    .btn-offline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-offline:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-offline:active {
+      transform: scale(0.98);
+    }
+
+    .btn-offline-solid {
+      background-color: var(--bg-subtle);
+      color: var(--primary-dark);
+      border: 1px solid var(--border-light);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .btn-offline-solid:hover {
+      background-color: #dfe9e6;
+    }
+
+    /* ==========================================================================
+       GLAVNI KONTEJNER I KARTICE
+       ========================================================================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      padding: 2rem;
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       POČETNI EKRAN
+       ========================================================================== */
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      color: var(--primary-dark);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .topic-pill {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .topic-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--primary-teal);
+      flex-shrink: 0;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       GUMBI
+       ========================================================================== */
+    .btn-primary {
+      background-color: var(--primary-teal);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.65rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(36, 87, 91, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-teal-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1.35rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--accent-sage);
+    }
+
+    /* ==========================================================================
+       PRIKAZ PITANJA (JEDNO PITANJE ODJEDNOM)
+       ========================================================================== */
+    .progress-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .question-counter {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+
+    .question-topic-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary-teal);
+      background-color: var(--bg-subtle);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary-teal);
+      width: 6.66%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-text {
+      font-size: clamp(1.15rem, 2.6vw, 1.38rem);
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 1.4rem;
+      line-height: 1.4;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #ffffff;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-teal);
+      background-color: #f6faf9;
+    }
+
+    .option-btn:focus-visible {
+      outline: 3px solid rgba(36, 87, 91, 0.35);
+      outline-offset: 2px;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) .option-letter {
+      background-color: var(--primary-teal);
+      color: #ffffff;
+    }
+
+    /* Stanja odgovora nakon klika */
+    .option-btn.is-correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .option-btn.is-correct .option-letter {
+      background-color: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background-color: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.6;
+    }
+
+    /* ==========================================================================
+       POVRATNA INFORMACIJA ("Točno" / "Netočno")
+       ========================================================================== */
+    .feedback-box {
+      margin-top: 1.4rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius-md);
+      border-left: 5px solid transparent;
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background-color: var(--correct-bg);
+      border-left-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .feedback-box.wrong {
+      background-color: var(--wrong-bg);
+      border-left-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .feedback-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .feedback-explanation {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .feedback-correct-hint {
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--correct-text);
+    }
+
+    .next-row {
+      margin-top: 1.4rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ==========================================================================
+       ZAVRŠNI EKRAN I PREGLED REZULTATA
+       ========================================================================== */
+    .result-summary {
+      text-align: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 1.75rem;
+    }
+
+    .score-circle {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background-color: var(--primary-dark);
+      color: #ffffff;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(24, 44, 45, 0.18);
+      border: 4px solid var(--accent-sage);
+    }
+
+    .score-big {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-pct {
+      font-size: 0.9rem;
+      color: #cde0da;
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .result-heading {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .result-message {
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin: 0 auto 1.25rem;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .review-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .review-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      background-color: #fbfdfc;
+    }
+
+    .review-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .review-q-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .review-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .review-badge.ok {
+      background-color: var(--correct-bg);
+      color: var(--correct-text);
+    }
+
+    .review-badge.bad {
+      background-color: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+
+    .review-q-text {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 0.55rem;
+      color: var(--primary-dark);
+    }
+
+    .review-answers {
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .review-user-ans.wrong-text {
+      color: var(--wrong-text);
+      font-weight: 600;
+    }
+
+    .review-user-ans.ok-text {
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .review-right-ans {
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       PRILAGODBA ZA MOBILNE UREĐAJE
+       ========================================================================== */
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.35rem 1.1rem;
+        border-radius: 14px;
+      }
+
+      .option-btn {
+        padding: 0.85rem 0.9rem;
+        font-size: 0.95rem;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+
+      .next-row .btn-primary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GLAVNI SADRŽAJ -->
+  <main>
+    <!-- 1. POČETNI EKRAN -->
+    <section id="screen-start" class="card" aria-labelledby="start-title">
+      <h1 id="start-title" class="hero-title">Ponavljanje gradiva iz Etike</h1>
+
+      <div class="topics-grid" aria-label="Obuhvaćene nastavne cjeline">
+        <div class="topic-pill"><span class="topic-dot"></span>Odnos prema zdravlju</div>
+        <div class="topic-pill"><span class="topic-dot"></span>Zdravlje i ovisnost</div>
+        <div class="topic-pill"><span class="topic-dot"></span>Zdravstveni sustav i prava pacijenata</div>
+        <div class="topic-pill"><span class="topic-dot"></span>Doniranje i presađivanje organa</div>
+        <div class="topic-pill"><span class="topic-dot"></span>Medicinski potpomognuta oplodnja</div>
+        <div class="topic-pill"><span class="topic-dot"></span>Surogat majčinstvo</div>
+        <div class="topic-pill"><span class="topic-dot"></span>Posvojenje i udomljavanje</div>
+        <div class="topic-pill"><span class="topic-dot"></span>Prekid trudnoće</div>
+        <div class="topic-pill"><span class="topic-dot"></span>Distanazija</div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn-primary" onclick="startQuiz(false)">
+          <span>Započni kviz</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. EKRAN S JEDNIM PITANJEM -->
+    <section id="screen-quiz" class="card hidden" aria-live="polite">
+      <div class="progress-header">
+        <div class="progress-meta">
+          <span id="question-counter" class="question-counter">Pitanje 1 / 15</span>
+          <span id="question-topic" class="question-topic-badge">Tema</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1" id="progress-bar-role">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <h2 id="question-text" class="question-text">Tekst pitanja</h2>
+
+      <div id="options-container" class="options-list" role="group" aria-label="Ponuđeni odgovori">
+        <!-- Gumbi s odgovorima A, B, C ubacuju se dinamički -->
+      </div>
+
+      <!-- Povratna informacija odmah nakon odgovora -->
+      <div id="feedback-box" class="feedback-box" role="status">
+        <div id="feedback-status" class="feedback-status">Točno</div>
+        <div id="feedback-explanation" class="feedback-explanation"></div>
+        <div id="feedback-correct-hint" class="feedback-correct-hint hidden"></div>
+      </div>
+
+      <div id="next-row" class="next-row hidden">
+        <button type="button" id="btn-next" class="btn-primary" onclick="nextQuestion()">
+          <span>Sljedeće pitanje</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. ZAVRŠNI EKRAN -->
+    <section id="screen-result" class="card hidden" aria-labelledby="result-heading">
+      <div class="result-summary">
+        <div class="score-circle">
+          <span id="score-fraction" class="score-big">0 / 15</span>
+          <span id="score-percent" class="score-pct">0%</span>
+        </div>
+        <h2 id="result-heading" class="result-heading">Rezultat ponavljanja</h2>
+        <p id="result-message" class="result-message"></p>
+
+        <div class="result-actions">
+          <button type="button" class="btn-primary" onclick="startQuiz(true)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>Ponovi kviz (izmiješana pitanja)</span>
+          </button>
+
+          <button type="button" class="btn-secondary" onclick="startQuiz(false)">
+            <span>Ponovi izvornim redoslijedom</span>
+          </button>
+        </div>
+      </div>
+
+      <h3 class="review-title">Detaljan pregled svih 15 pitanja</h3>
+      <div id="review-list" class="review-list">
+        <!-- Pregled odgovora ubacuje se dinamički -->
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       BAZA OD 15 PITANJA (1. polugodište — sve cjeline iz E3_007, E3_008, E3_009 i E3_010)
+       ========================================================================== */
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        topic: "Odnos prema zdravlju",
+        question: "Kako se definira zdravlje prema Svjetskoj zdravstvenoj organizaciji i načelima Andrije Štampara?",
+        options: [
+          "Potpuno fizičko, psihičko i socijalno blagostanje, a ne samo odsustvo bolesti i iznemoglosti.",
+          "Isključivo odsustvo tjelesne bolesti, boli i fizičke iznemoglosti.",
+          "Sposobnost pojedinca da bez pomoći liječnika prebrodi svakodnevni stres."
+        ],
+        correctIndex: 0,
+        explanation: "Zdravlje je trostruko blagostanje — fizičko, psihičko i socijalno — a ne puko odsustvo bolesti i iznemoglosti."
+      },
+      {
+        id: 2,
+        topic: "Zdravlje i ovisnost",
+        question: "Koji je pravilan redoslijed četiriju stadija razvoja ovisnosti?",
+        options: [
+          "Eksperimentiranje → Povremeno korištenje → Redovito korištenje → Kemijska ovisnost",
+          "Povremeno korištenje → Eksperimentiranje → Kemijska ovisnost → Redovito korištenje",
+          "Eksperimentiranje → Redovito korištenje → Povremeno korištenje → Kemijska ovisnost"
+        ],
+        correctIndex: 0,
+        explanation: "Razvoj ovisnosti prolazi kroz četiri stadija: 1. eksperimentiranje, 2. povremeno korištenje, 3. redovito korištenje i 4. kemijska ovisnost."
+      },
+      {
+        id: 3,
+        topic: "Zdravstveni sustav i prava pacijenata",
+        question: "Koja je glavna razlika između tradicionalnog paternalizma i suvremene autonomije pacijenta?",
+        options: [
+          "Kod paternalizma liječnik odlučuje u ime pacijenta, dok kod suvremene autonomije informirani pacijent samostalno odlučuje o svom liječenju.",
+          "Kod paternalizma pacijent sam bira terapiju, a kod autonomije odluku donosi isključivo njegova obitelj.",
+          "Paternalizam se primjenjuje samo u privatnim klinikama, a autonomija isključivo u hitnoj medicinskoj službi."
+        ],
+        correctIndex: 0,
+        explanation: "Tradicionalni paternalizam polazi od toga da liječnik odlučuje u ime pacijenta, dok suvremena autonomija poštuje pravo informiranog pacijenta na samostalno odlučivanje."
+      },
+      {
+        id: 4,
+        topic: "Doniranje i presađivanje organa",
+        question: "Što znači model „pretpostavljenog pristanka“ pri darivanju organa nakon smrti?",
+        options: [
+          "Svi su građani potencijalni darivatelji organa ako se za života nisu upisali u registar nedavatelja.",
+          "Organi se smiju uzeti samo ako je osoba za života ovjerila posebnu donorsku karticu kod javnog bilježnika.",
+          "Odluku o darivanju donosi isključivo računalni algoritam bez uvida u registar nedavatelja."
+        ],
+        correctIndex: 0,
+        explanation: "U modelu pretpostavljenog pristanka (koji vrijedi i u Hrvatskoj uz poštovanje prigovora obitelji) svi su građani potencijalni darivatelji ako nisu upisani u registar nedavatelja."
+      },
+      {
+        id: 5,
+        topic: "Medicinski potpomognuta oplodnja",
+        question: "Koja su dva glavna suprotstavljena etička stajališta o statusu embrija kod medicinski potpomognute oplodnje (MPO)?",
+        options: [
+          "Stajalište da je embrij ljudsko biće s pravom na život od začeća nasuprot stajalištu da je riječ o nakupini nediferenciranih stanica.",
+          "Stajalište da embrij nastaje tek rođenjem nasuprot stajalištu da se zamrznuti zameci ne smiju koristiti u liječenju neplodnosti.",
+          "Stajalište da je MPO dopušten samo kod ženskog čimbenika neplodnosti nasuprot stajalištu da je dopušten samo kod muškog."
+        ],
+        correctIndex: 0,
+        explanation: "Glavna etička rasprava vodi se između stajališta da ljudski život i pravo na zaštitu počinju začećem i stajališta da rani embrij čine nediferencirane stanice."
+      },
+      {
+        id: 6,
+        topic: "Surogat majčinstvo",
+        question: "U čemu je razlika između gestacijskog i genetskog surogat majčinstva?",
+        options: [
+          "Kod gestacijskog surogatstva zametak nastaje IVF-om iz stanica drugih osoba, dok kod genetskog surogat majka daje vlastitu jajnu stanicu.",
+          "Kod gestacijskog surogatstva surogat majka daje vlastitu jajnu stanicu, dok kod genetskog nije biološki povezana s djetetom.",
+          "Gestacijsko surogatstvo podrazumijeva novčanu naknadu, a genetsko se isključivo provodi besplatno unutar obitelji."
+        ],
+        correctIndex: 0,
+        explanation: "Kod gestacijskog surogatstva surogat majka nije genetski povezana s djetetom, dok kod genetskog daje vlastitu jajnu stanicu."
+      },
+      {
+        id: 7,
+        topic: "Posvojenje i udomljavanje",
+        question: "Koja je temeljna razlika između posvojenja i udomiteljstva?",
+        options: [
+          "Posvojenje je trajan odnos u kojem prestaju pravne veze s biološkom obitelji, dok je udomiteljstvo u pravilu privremena socijalna usluga pri kojoj dijete zadržava pravne veze.",
+          "Posvojenje je privremeni smještaj djeteta do punoljetnosti, dok udomiteljstvom udomitelji trajno postaju zakonski roditelji djeteta.",
+          "Kod oba oblika skrbi trajno prestaju sve pravne veze i osobni kontakti djeteta s njegovom biološkom obitelji."
+        ],
+        correctIndex: 0,
+        explanation: "Posvojenjem posvojitelji trajno postaju roditelji i prestaju pravne veze s biološkom obitelji, dok je udomiteljstvo u pravilu privremena socijalna usluga pri kojoj dijete zadržava te veze."
+      },
+      {
+        id: 8,
+        topic: "Posvojenje i udomljavanje",
+        question: "Koja prava ima dijete u postupku posvojenja u Republici Hrvatskoj?",
+        options: [
+          "Dijete starije od 12 godina mora dati pristanak na posvojenje, ima pravo znati da je posvojeno te se braća i sestre posvajaju zajedno kad je to u njihovu interesu.",
+          "Pristanak na posvojenje daje isključivo dijete starije od 16 godina, a podatak o posvojenju trajno je tajan i ne smije se reći djetetu.",
+          "Braća i sestre uvijek se razdvajaju radi lakše prilagodbe, a mišljenje djeteta ne uzima se u obzir prije punoljetnosti."
+        ],
+        correctIndex: 0,
+        explanation: "U skladu s načelom najboljeg interesa djeteta, dijete starije od 12 godina mora pristati na posvojenje, ima pravo na istinu (znati da je posvojeno), a braća i sestre posvajaju se zajedno kad je to moguće."
+      },
+      {
+        id: 9,
+        topic: "Posvojenje i udomljavanje",
+        question: "Kako se razlikuju pojmovi „potomstvo“ i „roditeljstvo“?",
+        options: [
+          "Potomstvo označava genetsku vezu, dok je roditeljstvo odnos ljubavi, skrbi i odgovornosti koji može nastati i posvojenjem.",
+          "Potomstvo nastaje isključivo posvojenjem, dok se roditeljstvo odnosi samo na biološko prenošenje gena.",
+          "Pojmovi su u etici potpuno istoznačni jer roditeljstvo nije moguće bez izravne biološke povezanosti."
+        ],
+        correctIndex: 0,
+        explanation: "Potomstvo označava genetsku vezu roditelja i djeteta, dok je roditeljstvo odnos ljubavi, skrbi i odgovornosti čija je svrha pripremiti dijete za samostalan život."
+      },
+      {
+        id: 10,
+        topic: "Prekid trudnoće",
+        question: "Koje su temeljne etičke vrijednosti suprotstavljenih pokreta Pro-life i Pro-choice?",
+        options: [
+          "Pokret Pro-life temelji se na zaštiti prava na život od začeća i traži zakonsku zabranu pobačaja, dok se pokret Pro-choice temelji na reproduktivnoj slobodi i autonomiji žene.",
+          "Pokret Pro-life zalaže se za potpunu slobodu izbora bez državne intervencije, dok pokret Pro-choice traži obvezno medicinsko savjetovanje prije zahvata.",
+          "Oba pokreta polaze od istog načela da ljudski život počinje rođenjem, ali se razlikuju u pitanju financiranja zdravstvenih ustanova."
+        ],
+        correctIndex: 0,
+        explanation: "Pokret Pro-life (Za život) stavlja u središte zaštitu života od začeća i zakonsku zabranu pobačaja, dok Pro-choice (Za izbor) naglašava reproduktivnu slobodu i samoodređenje žene."
+      },
+      {
+        id: 11,
+        topic: "Prekid trudnoće",
+        question: "Pod kojim uvjetima zdravstveni radnik može ostvariti pravo na priziv savjesti?",
+        options: [
+          "Kao individualno pravo odbijanja usluge koja se protivi njegovim uvjerenjima, uz obvezu pravodobnog obavještavanja pacijenta i upućivanja drugom radniku iste struke, bez ugrožavanja zdravlja ili života.",
+          "Kao kolektivno pravo cijele bolnice da odbije pružiti uslugu bez obveze informiranja pacijenta ili osiguravanja zamjenskog liječnika.",
+          "U bilo kojem trenutku zahvata, uključujući hitna stanja u kojima je izravno ugrožen život pacijentice."
+        ],
+        correctIndex: 0,
+        explanation: "Priziv savjesti je individualno pravo zdravstvenog radnika koje ne smije ugroziti zdravlje ili život pacijenta, a zahtijeva pravodobno obavještavanje i upućivanje drugom radniku iste struke."
+      },
+      {
+        id: 12,
+        topic: "Prekid trudnoće",
+        question: "Koje su dvije glavne posljedice zakonske zabrane pobačaja na koje upozoravaju zagovornici legalnog i dostupnog pobačaja?",
+        options: [
+          "Zabrana ne iskorjenjuje pobačaj već dovodi do ilegalnih zahvata s većim zdravstvenim rizicima te stvara društvenu nejednakost jer imućnije žene odlaze na zahvat u inozemstvo.",
+          "Zabrana u potpunosti zaustavlja sve neželjene trudnoće te izjednačava zdravstvenu zaštitu žena svih imovinskih skupina.",
+          "Zabrana smanjuje broj komplikacija u javnim bolnicama i ukida potrebu za putovanjem u inozemstvo radi medicinskih zahvata."
+        ],
+        correctIndex: 0,
+        explanation: "Zagovornici legalnog pobačaja ističu da zabrana ne uklanja pobačaje, već ih gura u ilegalne i nesigurne uvjete te produbljuje društvenu nejednakost između imućnijih i siromašnijih žena."
+      },
+      {
+        id: 13,
+        topic: "Distanazija",
+        question: "Što označava pojam distanazija u medicinskoj etici?",
+        options: [
+          "Uzaludno produžavanje života u terminalnom stadiju agresivnim liječenjem koje ne dovodi do izlječenja, poboljšanja stanja ni ublažavanja simptoma.",
+          "Namjerno ubrzavanje smrti pacijenta na njegov izričit zahtjev davanjem smrtonosne doze lijeka.",
+          "Pružanje palijativne skrbi usmjerene isključivo na ublažavanje boli i očuvanje dostojanstva umirućeg bolesnika."
+        ],
+        correctIndex: 0,
+        explanation: "Distanazija (grč. dys + thanatos — loša smrt) označava medicinski beskorisno i uzaludno produžavanje procesa umiranja, čime se uskraćuje pravo na dostojanstvenu smrt."
+      },
+      {
+        id: 14,
+        topic: "Distanazija",
+        question: "Koji je medicinski i zakonski kriterij utvrđivanja smrti osobe prihvaćen od 1960-ih godina?",
+        options: [
+          "Moždana smrt — potpuni i nepovratni gubitak moždane funkcije koji klinički utvrđuju najmanje dva liječnika (neurologa).",
+          "Privremeni prestanak disanja koji se može povratiti postupcima oživljavanja unutar prve dvije minute.",
+          "Biološka smrt — trenutak kada odumre posljednja stanica dišnih putova u organizmu."
+        ],
+        correctIndex: 0,
+        explanation: "Od 1960-ih osoba se smatra mrtvom nastupom moždane smrti (potpunog i nepovratnog gubitka moždane funkcije), što je strogo reguliran klinički postupak koji potvrđuju najmanje dva liječnika."
+      },
+      {
+        id: 15,
+        topic: "Distanazija",
+        question: "Što je biološka oporuka?",
+        options: [
+          "Pravni dokument u kojem se pojedinac unaprijed izjašnjava o budućim tretmanima održavanja na životu ili imenuje osobu koja će odlučivati u njegovo ime u kritičnom trenutku.",
+          "Dokument kojim nasljednici nakon smrti pacijenta odlučuju o raspodjeli njegove imovine i darovanju organa.",
+          "Liječnička potvrda kojom se odobrava nastavak intenzivne terapije unatoč protivljenju poslovno sposobnog pacijenta."
+        ],
+        correctIndex: 0,
+        explanation: "Biološka oporuka je unaprijed dana pravna uputa kojom osoba izražava svoju volju o tretmanima održavanja na životu (npr. uputa „Ne oživljavaj“) ili imenuje opunomoćenika za medicinske odluke."
+      }
+    ];
+
+    /* ==========================================================================
+       STANJE APLIKACIJE
+       ========================================================================== */
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCurrent = false;
+    let userHistory = [];
+
+    const LETTERS = ["A", "B", "C"];
+
+    /* ==========================================================================
+       POMOĆNE FUNKCIJE ZA PRIKAZ EKRANA
+       ========================================================================== */
+    function showScreen(screenId) {
+      document.getElementById("screen-start").classList.add("hidden");
+      document.getElementById("screen-quiz").classList.add("hidden");
+      document.getElementById("screen-result").classList.add("hidden");
+      document.getElementById(screenId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* ==========================================================================
+       POKRETANJE I TIJEK KVIZA
+       ========================================================================== */
+    function startQuiz(shuffleQuestions) {
+      const baseList = shuffleQuestions ? shuffleArray(QUIZ_DATA) : [...QUIZ_DATA];
+
+      // Pripremi svako pitanje s izmiješanim redoslijedom ponuđenih odgovora A, B, C
+      activeQuestions = baseList.map((q) => {
+        const indexedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        return {
+          ...q,
+          shuffledOptions
+        };
+      });
+
+      currentIndex = 0;
+      score = 0;
+      userHistory = [];
+      showScreen("screen-quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+
+      // Ažuriraj brojač i traku napretka
+      document.getElementById("question-counter").textContent = `Pitanje ${currentIndex + 1} / ${total}`;
+      document.getElementById("question-topic").textContent = q.topic;
+      const pct = ((currentIndex + 1) / total) * 100;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("progress-bar-role").setAttribute("aria-valuenow", String(currentIndex + 1));
+
+      // Tekst pitanja
+      document.getElementById("question-text").textContent = q.question;
+
+      // Resetiraj povratnu informaciju i gumb dalje
+      const feedbackBox = document.getElementById("feedback-box");
+      feedbackBox.className = "feedback-box";
+      document.getElementById("feedback-correct-hint").classList.add("hidden");
+      document.getElementById("next-row").classList.add("hidden");
+
+      // Generiraj točno 3 ponuđena odgovora (A, B, C)
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span>${escapeHTML(opt.text)}</span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        container.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = activeQuestions[currentIndex];
+      const selectedOption = q.shuffledOptions[selectedIndex];
+      const correctOptionIndex = q.shuffledOptions.findIndex((o) => o.isCorrect);
+      const correctOption = q.shuffledOptions[correctOptionIndex];
+      const isCorrect = selectedOption.isCorrect;
+
+      if (isCorrect) {
+        score++;
+      }
+
+      // Spremi u povijest za završni pregled
+      userHistory.push({
+        topic: q.topic,
+        question: q.question,
+        userAnswer: `${LETTERS[selectedIndex]}) ${selectedOption.text}`,
+        correctAnswer: `${LETTERS[correctOptionIndex]}) ${correctOption.text}`,
+        isCorrect
+      });
+
+      // Vizualno označi gumbe
+      const buttons = document.querySelectorAll("#options-container .option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctOptionIndex) {
+          btn.classList.add("is-correct");
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add("is-wrong");
+        } else {
+          btn.classList.add("is-dimmed");
+        }
+      });
+
+      // Prikaži trenutnu povratnu informaciju s obveznim oznakama "Točno" / "Netočno"
+      const feedbackBox = document.getElementById("feedback-box");
+      const feedbackStatus = document.getElementById("feedback-status");
+      const feedbackExplanation = document.getElementById("feedback-explanation");
+      const feedbackHint = document.getElementById("feedback-correct-hint");
+
+      if (isCorrect) {
+        feedbackBox.className = "feedback-box visible correct";
+        feedbackStatus.innerHTML = `
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Točno</span>
+        `;
+        feedbackHint.classList.add("hidden");
+      } else {
+        feedbackBox.className = "feedback-box visible wrong";
+        feedbackStatus.innerHTML = `
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span>Netočno</span>
+        `;
+        feedbackHint.textContent = `Točan odgovor: ${LETTERS[correctOptionIndex]}) ${correctOption.text}`;
+        feedbackHint.classList.remove("hidden");
+      }
+
+      feedbackExplanation.textContent = q.explanation;
+
+      // Prikaži gumb za nastavak
+      const btnNext = document.getElementById("btn-next");
+      const isLast = currentIndex === activeQuestions.length - 1;
+      btnNext.querySelector("span").textContent = isLast ? "Završi kviz" : "Sljedeće pitanje";
+      document.getElementById("next-row").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        renderResults();
+      }
+    }
+
+    /* ==========================================================================
+       ZAVRŠNI EKRAN
+       ========================================================================== */
+    function renderResults() {
+      showScreen("screen-result");
+      const total = activeQuestions.length;
+      const percent = Math.round((score / total) * 100);
+
+      document.getElementById("score-fraction").textContent = `${score} / ${total}`;
+      document.getElementById("score-percent").textContent = `${percent}%`;
+
+      let msg = "";
+      if (percent >= 90) {
+        msg = "Izvrstan rezultat! Odlično vladaš svim pojmovima i bioetičkim temama iz 1. polugodišta.";
+      } else if (percent >= 75) {
+        msg = "Vrlo dobar uspjeh! Većinu gradiva dobro poznaješ, a pregled ispod pomoći će ti da utvrdiš preostale detalje.";
+      } else if (percent >= 50) {
+        msg = "Solidna osnova, ali ima prostora za napredak. Prouči objašnjenja kod netočnih odgovora i ponovi kviz.";
+      } else {
+        msg = "Preporučuje se ponovno proći kroz sažetke u pregledu ispod i još jednom riješiti kviz radi boljeg razumijevanja gradiva.";
+      }
+      document.getElementById("result-message").textContent = msg;
+
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
+
+      userHistory.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div class="review-item-header">
+            <span class="review-q-num">Pitanje ${index + 1} • ${escapeHTML(item.topic)}</span>
+            <span class="review-badge ${item.isCorrect ? "ok" : "bad"}">${item.isCorrect ? "Točno" : "Netočno"}</span>
+          </div>
+          <div class="review-q-text">${escapeHTML(item.question)}</div>
+          <div class="review-answers">
+            <div class="review-user-ans ${item.isCorrect ? "ok-text" : "wrong-text"}">
+              Tvoj odgovor: ${escapeHTML(item.userAnswer)}
+            </div>
+            ${!item.isCorrect ? `<div class="review-right-ans">Točan odgovor: ${escapeHTML(item.correctAnswer)}</div>` : ""}
+          </div>
+        `;
+        reviewList.appendChild(div);
+      });
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
